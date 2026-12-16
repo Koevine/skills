@@ -1,0 +1,36 @@
+{
+  "development-planning": {
+    "SKILL.md": "7a7556d42473947ca3cc61eba01604f3b09a93eb1561de72a9bfc446bbb42836",
+    "assets/example.plan.json": "033e84145d5f09b37f5bd0306149da0eb628d46b71d1b7c52fa2d791d26cf599",
+    "assets/example.srs.md": "283d5b5a0a2b2899dff58ab8110dc96b7acdec4f8c13a8a2edbb780db9640cf1",
+    "references/plan-contract.md": "9d6b53bbc5935325e7f3b1fe7cfb2b749af909bd5191dede9c7c2922882dd139",
+    "references/plan.schema.v1.json": "d25fb77bdea2b0b1766a0a99390978ec6bccec79922f9f81d4ad03347026b9ca",
+    "scripts/requirements.txt": "2d5bc7ba1e384fbb8457830989466d478f8ce0fa6157437ef2f60703e91a4d5b",
+    "scripts/validate_plan.py": "afb0d7d027f0aef36da00cec08785c6ef13f5144933b88e6ce1f86040bc58df8"
+  },
+  "idea-presentation": {
+    "SKILL.md": "e591f2bdd478570049c22f056308312c2b4b4c7ebd50a42de833f975098f8b76",
+    "assets/Play-OFL.txt": "6d216cec166b6e139adaa599053dd49720c053e1f2adb4845de3cc9c3704344d",
+    "assets/koevine-deck-template.html": "1da6c478b0b00b4af18fba5382b34b2b94c10a9c273dca58158be1a481a93500",
+    "references/content.md": "a98e7ca2919de0e90f29f5be1bbf41d4c637ce3c951ac4e027f08ac8bda33659",
+    "references/quality.md": "f2d6cc9657211f79e696590d5ed69d51c2db0e0843aef94760dc8e5042597b7a",
+    "references/specification.md": "dafd132ac2106fb9eb83c5f21084c179a75f57cc994ac0444ba9c31199a2f5ac",
+    "references/style.md": "5db6266eefa779bfac2e734dd594ec09f3a92d488bfeebe1c1e3886a0394be2f",
+    "references/template.md": "a752c1acd03c4b7ce143bbb1b7cb413ec50e01b56f2f9c19ba90ffabef51d744"
+  },
+  "product-discovery": {
+    "SKILL.md": "28c1126d9ea50d1c2a7f6bf90e83c99c568a984a273ecbcc4c9df6d43c11c256",
+    "references/concept.md": "dc0026823ddf74ebfd6f8d72e6d0e1f01cdd3c42baf57b5076c519bc460951fd",
+    "references/evidence.md": "f1c6a7288e35a475c6121e46105d0b51df9d8e91a2b466ed6ecd46d906bb9c39",
+    "references/handoff.md": "07b575b6ca2efd9eaf8a91bcd8458ed99390fa85f016b06f858ced9dd816c481",
+    "references/method.md": "e89fc0626df871a017d2f3fb2e6b2dc56cae58a30019112c334414be5a653d01"
+  },
+  "technical-srs": {
+    "SKILL.md": "3aa973db5db5bb8df91c8400d9dd84f73d949dfd3419da3c269a38a7df1c4a23",
+    "agents/openai.yaml": "fa2505a3d3edcf7b5cbe23ff91e580315ef5bd71d2e4f4d02882818e86f5e2b6",
+    "references/development-handoff.md": "bcf01b7c84a7150b3b689ebbdb5d53c79e64655de1d0da392d15beceba60cb98",
+    "references/srs-contract.md": "3e30852b68a024a79023d48c37d86b0e8f1cbd6567e0e832c2bdda19676cfefc",
+    "references/structured-srs-template.md": "bd319f5f27f80ac74e37798ad4d8797db9ccc8f4db07f556c0eae898bdd5e604",
+    "references/technical-research.md": "4c02357b403f5c576bd7e133e9540fd410b11976392b38aa0ff2d96bf85ccb4b"
+  }
+}

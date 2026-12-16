@@ -1,0 +1,3 @@
+interface:
+  display_name: "Software Engineering"
+  short_description: "Mandatory MVC + OOP architecture for Koevine code"

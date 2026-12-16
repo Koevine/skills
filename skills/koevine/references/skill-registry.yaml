@@ -1,0 +1,134 @@
+# Routing metadata only. Read the selected skill's actual instructions before work.
+registry_version: 1
+# Paths resolve from the directory containing Koevine SKILL.md, not this file.
+# Extend with another entry after verifying its actual contract and availability.
+skills:
+  - skill_name: product-discovery
+    bundle_relative_skill: ../product-discovery/SKILL.md
+    capabilities:
+      - Research a named software idea or discover software opportunities.
+      - Assess problems, alternatives, demand evidence, economics and investment fit.
+    accepts:
+      - An idea or delegated opportunity-search objective with constraints.
+      - Optional authorized evidence, briefs and existing research.
+    produces:
+      - A source-linked decision report with a concrete conditional concept and business case.
+      - A conditional recommendation, defer or no-go outcome with evidence gaps and validation needs.
+    dependencies:
+      skills: []
+      inputs: An intelligible objective; material unknowns may require clarification.
+      tools: Current original-source access for verified research; otherwise dated hypotheses and a verification plan.
+    boundaries:
+      - Does not automatically create an SRS, presentation, application or deployment.
+      - Research cannot invent actual interviews, payments, pilots or customer validation.
+
+  - skill_name: technical-document
+    bundle_relative_skill: ../technical-document/SKILL.md
+    capabilities:
+      - Research technical approaches and compare architecture options.
+      - Create, review or revise a structured software requirements specification when that deliverable is requested.
+    accepts:
+      - Product intent and requirements with relevant constraints and evidence.
+      - A discovery report or equivalent raw evidence; another skill is not required.
+      - An existing SRS for scoped revision or review.
+    produces:
+      - One authoritative evidence-linked SRS with IDs, index, version, status and acceptance references.
+      - A separate development handoff or builder prompt only when explicitly requested.
+    dependencies:
+      skills: []
+      inputs: Enough product intent to define the requested scope; consequential unknowns stay provisional or blocked.
+      tools: Original technical documentation for verified choices; unavailable research must be disclosed.
+    boundaries:
+      - Does not redo commercial discovery or implement the application; do not insert specification work automatically for planning gaps.
+      - A requirements overview or feature list is not itself a complete SRS.
+
+  - skill_name: plan
+    bundle_relative_skill: ../plan/SKILL.md
+    capabilities:
+      - Decompose an authoritative SRS or adequate project brief, requirements or rough plan into incremental versions, phases, tasks and investigation gates.
+      - Revise a development plan against its exact source baseline.
+    accepts:
+      - A readable authoritative SRS, or clear project brief, requirements or rough plan with enough scope to plan responsibly.
+      - An existing plan plus its authoritative source baseline for revisions.
+    produces:
+      - A source-bound plan.json with SHA-256 binding, traceability, blockers and honestly unexecuted planning status.
+      - Validation results and source-access details for the requested handoff.
+    dependencies:
+      skills: []
+      inputs: An adequate source baseline; a formal SRS is optional. Material gaps remain explicit or require a focused question.
+      tools: Bundled validator requires Python 3.9+ and jsonschema>=4,<5; do not auto-install missing dependencies.
+    boundaries:
+      - Does not implement, execute, deploy or test the application by creating a plan.
+      - Draft or lightweight inputs may yield a provisional plan; inferred details remain labeled and unresolved decisions block dependent work. Legacy source.srs and --srs names can refer to the exact lightweight source.
+
+  - skill_name: presentation
+    bundle_relative_skill: ../presentation/SKILL.md
+    capabilities:
+      - Create or update presentations for ideas, demos, SRS reviews and other requested work.
+    accepts:
+      - Relevant authorized briefs, reports, SRS documents, decks, screenshots, demo recordings or other supplied material.
+      - Audience, purpose, format and edit scope when material to the result.
+    produces:
+      - A presentation, defaulting to one offline self-contained HTML file with the supplied collection style.
+      - The explicitly requested alternative format when supported by available authoring capabilities.
+    dependencies:
+      skills: []
+      inputs: Sufficient source content for the requested presentation; discovery and SRS are not mandatory prerequisites.
+      tools: Suitable authoring/preview tools for requested format; disclose unavailable visual QA or format support.
+    boundaries:
+      - Does not autonomously discover ideas, author a full SRS, implement a product or fabricate a live demo.
+      - Preserve conditional/no-go status and use branding only within its authorized scope.
+
+  - skill_name: development
+    bundle_relative_skill: ../development/SKILL.md
+    capabilities:
+      - Execute an authorized version of a validated plan.json with a Director, one builder sub-agent per task and isolated checkouts.
+      - Close every phase through an independent investigator gate (including browser/end-to-end checks) with a binding PASS/FAIL, then release at human sign-off.
+    accepts:
+      - A saved plan.json that validates against its bound source, with the target version unblocked.
+      - Explicit user authorization to build a named version; a git repository.
+    produces:
+      - Integrated per-task commits on a version branch, revision-bound evidence recorded in plan.json, gate packets, verdicts and evidence.
+      - At sign-off a version tag, release notes, a state document and a retrospective.
+    dependencies:
+      skills: [plan, software-engineering]
+      inputs: A validated plan and authorization; every change first goes through plan as a change request.
+      tools: Sub-agent or separate-session delegation, git, the project's own run/test commands and a browser for browser checks; unavailable tools leave required checks blocked.
+    boundaries:
+      - Does not write requirements, create or rescope the plan, push, deploy or merge to the trunk.
+      - Never certifies its own work; a builder never judges its gate and failed attempts are preserved.
+
+  - skill_name: software-engineering
+    bundle_relative_skill: ../software-engineering/SKILL.md
+    capabilities:
+      - Mandatory architecture for built code: MVC with OOP on backend and frontend, independent feature modules, SOLID, design patterns chosen by problem, and a review rubric.
+    accepts:
+      - Any code being structured, written, reviewed or refactored.
+    produces:
+      - Code organised as independent MVC modules with a shared core, and rule-named architecture findings.
+    dependencies:
+      skills: []
+      inputs: The project's stack; framework idioms apply within the MVC separation.
+      tools: Companion architecture-patterns skill (backend-development plugin, MIT) installed by the plugin or fetched from its official source.
+    boundaries:
+      - Does not choose the product stack or scope.
+      - Patterns are added only when their problem exists; no speculative abstraction.
+
+  - skill_name: device-simulation
+    bundle_relative_skill: ../device-simulation/SKILL.md
+    capabilities:
+      - Simulate a real physical or fluid device (pipes, nozzles, valves, pumps, tanks, mixers, fasteners, frames) as an interactive, engineering-grade model.
+      - Build a real 3D product from standard parts in FreeCAD with measurements, BOM, drawings and design review; run OpenFOAM CFD; calibrate a fast physics model; deliver a live ParaView simulator.
+    accepts:
+      - A device to simulate, design or size, with its variables, fluids and operating conditions.
+      - Optional user-supplied geometry, pump curves or measured data.
+    produces:
+      - A FreeCAD real-product model and schematic CFD domain, CFD runs with findings, a calibrated model with self-tests, a ParaView simulator and CFD viewer.
+      - Graphs, CSV/Excel spreadsheets, a how-to and a hand-off report.
+    dependencies:
+      skills: []
+      inputs: The device and the variables the user cares about; standard dimensions come from cited standards.
+      tools: FreeCAD, ParaView, Multipass with an Ubuntu VM running OpenFOAM 13; installed through normal system prompts after a check.
+    boundaries:
+      - Results are demonstrations, not validated against a physical device, until measured data exists; drawings are not for fabrication.
+      - Does not invent dimensions a standard defines or use proprietary vendor geometry the user did not supply.

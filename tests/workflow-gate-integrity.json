@@ -1,0 +1,102 @@
+{
+  "baseline_commit": "00bb786e89adab36c750891193b59574006438e4",
+  "baseline_tree": "d82b09b75208b5167469c49bee6118f220ecaa11",
+  "purpose": "Reviewed workflow-evidence and artifact-location changes; reversible normalization preserves historical integrity assertions. Hashes validate scope, not model obedience.",
+  "files": {
+    "plan/SKILL.md": {
+      "baseline_git_blob": "18aac85bd732ec20116da715430b96bc0f63fd5c",
+      "baseline_sha256": "e1b0582a8922ccd593bbbbdbbd36db0b540899cccbbe2391bc35f3bd2cd4cd54",
+      "current_sha256": "cf05f7752f3828861b8a7f1e495ff3258ab8dbda9bd97829e5f5b644614924ab",
+      "edits": [
+        {
+          "before": "",
+          "after": "\n## Artifact location\n\nPersist all outputs from this workflow under the project\u2019s shared documentation root, default `docs/koevine/`. Honor explicit user-selected roots, exact file destinations and edit-in-place constraints; do not move or duplicate an existing artifact just to fit the default. Use one coherent root for other outputs, and treat the subpaths below as defaults rather than overrides. Save `planning/plan.json`, its required source snapshot or binding, and actual validation results under this root. Create only used directories and requested or contract-required artifacts; keep application source, runtime assets and build output in the normal code tree, separate from documentation. Preserve source revisions and use portable relative artifact/source references where possible; include only necessary authorized material, never secrets. If writing files is unavailable, report the persistence blocker rather than claiming artifacts were saved.\n"
+        },
+        {
+          "before": "",
+          "after": "\nFor small projects, retain the same source binding, JSON contract and validation. Use the smallest justified version/phase/task decomposition; do not replace `plan.json` with an informal checklist or skip it because implementation seems easy. Reuse a supplied plan only after inspecting its current binding, completeness and validation, and retain the authoritative plan at its explicit destination or under the shared artifact root without unnecessary duplicate copies.\n"
+        },
+        {
+          "before": "    python <skill-directory>/scripts/validate_plan.py plan.json --planning --srs <actual-source-baseline-file>\n",
+          "after": "    python <skill-directory>/scripts/validate_plan.py <actual-plan-file> --planning --srs <actual-source-baseline-file>\n"
+        }
+      ]
+    },
+    "presentation/SKILL.md": {
+      "baseline_git_blob": "0112e514ceed082d89236abb9dfb8ca1299ab0b4",
+      "baseline_sha256": "f8839be6768b4cc40c6860a11979cd709d50054278b7de916da39606cff500b3",
+      "current_sha256": "079deb3f9c1f8d6bf0cb52153cbe904f26bc9f27fa1a0897176f41ca139789c9",
+      "edits": [
+        {
+          "before": "",
+          "after": "\n## Artifact location\n\nPersist all outputs from this workflow under the project\u2019s shared documentation root, default `docs/koevine/`. Honor explicit user-selected roots, exact file destinations and edit-in-place constraints; do not move or duplicate an existing artifact just to fit the default. Use one coherent root for other outputs, and treat the subpaths below as defaults rather than overrides. Save the presentation and its required supporting artifacts under `presentations/`; an offline presentation HTML file belongs here. Create only used directories and requested or contract-required artifacts; keep application source, runtime assets and build output in the normal code tree, separate from documentation. Preserve source revisions and use portable relative artifact/source references where possible; include only necessary authorized material, never secrets. If writing files is unavailable, report the persistence blocker rather than claiming artifacts were saved.\n"
+        }
+      ]
+    },
+    "product-discovery/SKILL.md": {
+      "baseline_git_blob": "c7f318ad3b398ee5577d6cb2c28aae62c647ed9c",
+      "baseline_sha256": "28c1126d9ea50d1c2a7f6bf90e83c99c568a984a273ecbcc4c9df6d43c11c256",
+      "current_sha256": "94350ee15d267cb77456d49e3ade4b2e126614e5c657e01328422aaa815c54e5",
+      "edits": [
+        {
+          "before": "",
+          "after": "\n## Artifact location\n\nPersist all outputs from this workflow under the project\u2019s shared documentation root, default `docs/koevine/`. Honor explicit user-selected roots, exact file destinations and edit-in-place constraints; do not move or duplicate an existing artifact just to fit the default. Use one coherent root for other outputs, and treat the subpaths below as defaults rather than overrides. Save the report and its supporting research under `research/`. Create only used directories and requested or contract-required artifacts; keep application source, runtime assets and build output in the normal code tree, separate from documentation. Preserve source revisions and use portable relative artifact/source references where possible; include only necessary authorized material, never secrets. If writing files is unavailable, report the persistence blocker rather than claiming artifacts were saved.\n"
+        },
+        {
+          "before": "",
+          "after": "\nBefore handing this work to another stage, verify that all four required references above were read at their relevant steps and that the saved report satisfies their decision/handoff contracts. Record the report revision, source links, unresolved validation and actual checks with the report. A short generic market summary is not completion; finish the missing work or disclose a blocked/partial result before any dependent stage proceeds.\n"
+        }
+      ]
+    },
+    "koevine/SKILL.md": {
+      "baseline_git_blob": "51efd36288af8bc3634ae3dabfd755511051f462",
+      "baseline_sha256": "276f1dceef8e3388f1f1adf06c5bee5a5019fc3cdeae68f17a473c63e5525e8f",
+      "current_sha256": "44f9cbc15a92aaa7d79da6c3dfb1a16f85a6b9f4802537febef39075a967c504",
+      "edits": [
+        {
+          "before": "",
+          "after": "## Artifact location\n\nPersist all outputs from this workflow under the project\u2019s shared documentation root, default `docs/koevine/`. Honor explicit user-selected roots, exact file destinations and edit-in-place constraints; do not move or duplicate an existing artifact just to fit the default. Use one coherent root for other outputs, and treat the subpaths below as defaults rather than overrides. Use `research/`, `technical/`, `planning/`, `presentations/` and `validation/` only for stages actually used. Create only used directories and requested or contract-required artifacts; keep application source, runtime assets and build output in the normal code tree, separate from documentation. Preserve source revisions and use portable relative artifact/source references where possible; include only necessary authorized material, never secrets. If writing files is unavailable, report the persistence blocker rather than claiming artifacts were saved.\n\n"
+        },
+        {
+          "before": "- Research an idea or discover opportunities \u2192 `product-discovery` only.\n",
+          "after": "- Research a software idea or discover software opportunities \u2192 `product-discovery` only.\n"
+        },
+        {
+          "before": "- Research and present \u2192 discovery, then a presentation of its actual findings, including no-go or conditional findings.\n",
+          "after": "- Research a software idea and present \u2192 discovery, then a presentation of its actual findings, including no-go or conditional findings.\n"
+        },
+        {
+          "before": "",
+          "after": "Non-software market/business discovery is outside `product-discovery`; a later website request does not make the preceding commercial research a software-product study. Disclose the missing research capability rather than relabeling the request or inventing a completed discovery report. A separable website brief may still enter planning with commercial hypotheses explicitly unresolved; block any work that depends on their validation. Ask narrowly if this changes the requested outcome or requires another capability.\n\n"
+        },
+        {
+          "before": "For any requested development, invoke `plan` first. It may inspect, validate and reuse a suitable existing plan rather than regenerate it; bind the plan to the actual current source and assess unresolved scope and gates. Then use a real available development capability only when it exists and execution is authorized. An existing plan's checkboxes are not implementation evidence. If the user explicitly forbids necessary planning work, explain the conflict and ask narrowly rather than bypassing it.\n",
+          "after": "For any requested development, invoke `plan` first, including a single page, small feature or prototype. Scope changes plan size, never whether planning runs. It may inspect, validate and reuse a suitable existing plan rather than regenerate it; bind the plan to the actual current source and assess unresolved scope and gates. Before implementation, inspect the actual persisted `plan.json`, verify its current source binding, run its required validator and semantic review, and resolve blockers for the work about to start. A routing outline, chat checklist, or promised future plan is not this artifact. Validation that is unavailable or failed blocks implementation. Then use a real available development skill only when its instructions have been resolved and read and execution is authorized. An existing plan's checkboxes are not implementation evidence. If the user explicitly forbids necessary planning work, explain the conflict and ask narrowly rather than bypassing it.\n"
+        },
+        {
+          "before": "No development skill is registered in this bundle today. Disclose that limitation early, perform useful authorized current stages, and report exactly where execution stops. Do not invent a placeholder, installed capability or implemented result. A development request with clear project details can yield its required development plan even without an SRS. A combined \u201cresearch and develop\u201d request routes to `product-discovery`, then `plan` from a usable research output, then a verified available development skill; currently the last capability is missing. Preserve any no-go/conditional findings and stop dependent work when they prevent a legitimate planning baseline. Research alone does not request planning; presentation alone does not request research, specification or planning.\n",
+          "after": "No development skill is registered in this bundle today. Disclose that limitation early, perform useful authorized current stages, and report exactly where execution stops. Do not invent a placeholder, installed capability or implemented result. A development request with clear project details can yield its required development plan even without an SRS. A combined in-scope software \u201cresearch and develop\u201d request routes to `product-discovery`, then `plan` from a usable research output, then a verified available development skill; currently the last capability is missing. Preserve any no-go/conditional findings and stop dependent work when they prevent a legitimate planning baseline. Research alone does not request planning; presentation alone does not request research, specification or planning.\n\nGeneric coding tools and the model\u2019s ability to write code are not a development skill. Do not silently substitute native implementation for the missing capability. Stop at the saved, validated plan and explain the missing development skill; do not write application code. Tools remain valid ways to execute a resolved skill\u2019s actual instructions.\n"
+        },
+        {
+          "before": "",
+          "after": "\nBefore each dependent stage, check observable completion of its producer: for work executed in this run, required references were actually read; required artifacts exist and have been inspected, mandatory checks have actual results, and source revision/status and blockers are carried forward. Reading only `SKILL.md` or announcing a stage is not completion. For discovery, this means the method/evidence/concept/handoff references and the actual source-linked report, not a generic research summary. For an existing artifact, inspect its content, source binding, status and current checks against the consumer\u2019s contract; do not demand inaccessible evidence of its prior author\u2019s reference reads or rerun valid work solely for that reason. If required completion evidence is missing, complete the missing producer work or report the blocker; do not advance on an assertion that it ran. Put concise completion/check evidence with the saved artifact or in `validation/` when needed for the handoff; no redundant orchestration report is required.\n"
+        },
+        {
+          "before": "",
+          "after": "These are instruction-level workflow gates, not runtime interception or a guarantee that every host model obeys them. Report only observed execution and checks.\n\n"
+        }
+      ]
+    },
+    "technical-document/SKILL.md": {
+      "baseline_git_blob": "306d1ffb6f30afb15a0da8644b2415825fe8da2c",
+      "baseline_sha256": "9ee314f99ac3c603a67b995a5d3883667917168a2eeb5be193b95535e78c6c01",
+      "current_sha256": "f481492f21983073e4652387a19b7a9d967c37ba70d1cf2c95a2c55ab9fd6e53",
+      "edits": [
+        {
+          "before": "",
+          "after": "\n## Artifact location\n\nPersist all outputs from this workflow under the project\u2019s shared documentation root, default `docs/koevine/`. Honor explicit user-selected roots, exact file destinations and edit-in-place constraints; do not move or duplicate an existing artifact just to fit the default. Use one coherent root for other outputs, and treat the subpaths below as defaults rather than overrides. Save the requested specification/review and any explicitly requested handoff under `technical/`. Create only used directories and requested or contract-required artifacts; keep application source, runtime assets and build output in the normal code tree, separate from documentation. Preserve source revisions and use portable relative artifact/source references where possible; include only necessary authorized material, never secrets. If writing files is unavailable, report the persistence blocker rather than claiming artifacts were saved.\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "baseline_commit": "0482c7b94c1c63652146394174131f5ca5c20f46",
+  "baseline_tree": "499167a553db44d3b3f4f370197592948a2a1288",
+  "files": {
+    "koevine/SKILL.md": {
+      "baseline_sha256": "44f9cbc15a92aaa7d79da6c3dfb1a16f85a6b9f4802537febef39075a967c504",
+      "baseline_git_blob": "61425b73a427596aedd574700834dce1bfd2f85b",
+      "current_sha256": "910701c40833b6b1676807825ee01d58d382c67925ca770b28088ed38fcf3271",
+      "edits": [
+        {
+          "before": "No development skill is registered in this bundle today.",
+          "after": "A change request on an existing project must also invoke `plan` before development. Have it reconcile the bounded change into the current under-development version of the authoritative plan, preserving plan identity, stable IDs and history; do not default to a duplicate plan or a new delivery version. The planning contract governs source reconciliation, active-version ambiguity and revision-bound evidence. A source/plan revision is not a new delivery version.\n\nNo development skill is registered in this bundle today."
+        }
+      ]
+    },
+    "plan/SKILL.md": {
+      "baseline_sha256": "cf05f7752f3828861b8a7f1e495ff3258ab8dbda9bd97829e5f5b644614924ab",
+      "baseline_git_blob": "62cb297330e6b12fdfd3f58a754de483e8063b3e",
+      "current_sha256": "f2309a1d277b5850f97435efe92354d14c8630e7136b3a7c092be759ea97a7de",
+      "edits": [
+        {
+          "before": "Use for development planning or revising a plan against its source baseline;",
+          "after": "Use for development planning, planning change requests within the current under-development version, or revising a plan against its source baseline;"
+        },
+        {
+          "before": "Produce an executable-in-principle, honestly unexecuted `plan.json`.",
+          "after": "Produce an executable-in-principle `plan.json`: new plans are honestly unexecuted; revisions preserve observed execution history without claiming that changed work ran."
+        },
+        {
+          "before": "For small projects, retain the same source binding, JSON contract and validation.",
+          "after": "For a change request, read the contract\u2019s [change-request reconciliation](references/plan-contract.md#change-request-reconciliation) before editing the existing plan. Plan the bounded change inside its unambiguous current under-development version; preserve `plan_id`, existing IDs, authoritative destination and history rather than creating a replacement plan or new delivery version by default. Update affected dependencies, acceptance and regression gates before any implementation. Bind the exact supplied change alongside its prior source without silently rewriting an approved SRS. If the active version or a consequential source conflict cannot be resolved from supplied evidence, ask narrowly and leave dependent work blocked.\n\nFor small projects, retain the same source binding, JSON contract and validation."
+        },
+        {
+          "before": "The validator requires Python 3.9+",
+          "after": "Use `--planning` for a new or still-unexecuted planning-mode plan. For a revision retaining observed history in `mode: execution_tracking`, omit `--planning`; retain the actual observed execution revision and validate after invalidating stale certifications as the contract requires. Planning a change does not authorize executing or re-attesting it. Never delete history or switch a tracked plan to planning mode merely to pass validation.\n\nThe validator requires Python 3.9+"
+        }
+      ]
+    },
+    "plan/references/plan-contract.md": {
+      "baseline_sha256": "479d1b6e18a45129cefbf7b199efb18b687ec87a821a32dd9b6e5b96ea72fde2",
+      "baseline_git_blob": "995276fc5f7f48ef5b7335548efe4e7a4417f6e6",
+      "current_sha256": "37866023ba34b555764332c5350f6dfad1355d533c1134477a20cef2071fded7",
+      "edits": [
+        {
+          "before": "## Validation limits and source rationale",
+          "after": "## Change-request reconciliation\n\nInvoke planning before developing any change, including fixes and small features. Inspect the full authoritative plan, its bound source, recorded execution evidence and the exact user-supplied change. Preserve the prior plan/source bytes in existing revision history or an immutable snapshot under the documentation root, with hashes and portable locators; keep one authoritative current plan at its existing destination. Preserve `plan_id` and existing version/phase/task/requirement/check IDs. Add IDs only for genuinely new work. Do not replace the plan wholesale, renumber it, duplicate completed tasks, or open a new delivery version merely because its source changed.\n\nIdentify the current under-development version from explicit user designation and observed plan state/history, before invalidating certifications. `in_progress` may identify it; a blocked version may still be the active version. An earliest planned version is not automatically active. If none or several are plausible, or the request points at a completed release without identifying its intended target, ask which version to revise before changing its structure. Do not guess or reopen a completed delivery version as a scope decision. A new version requires an explicit request or an agreed scope decision. Source snapshot revision, plan revision, delivery version ID and `execution_revision` are distinct; a new planning baseline does not itself change the delivery version or assert new implementation.\n\nPreserve the approved SRS/brief and exact change request separately, then bind a new combined planning baseline using the existing multi-input snapshot convention. Include explicit per-input provenance, original locators and hashes, prior/current baseline relationship and the supplied request's authority/status in `source.scope_summary` and requirement rationale. Give the combined baseline honest snapshot metadata; do not inherit the SRS's approval status for the combined package or invent a user-approved source revision. The request can explicitly amend a source clause without editing the original SRS; record that amendment and its exact locator. If it is unclear whether a conflicting clause is superseded, record an open decision and ask before committing that interpretation. Never silently modify an approved SRS, promote inferred behavior to an approved change, or discard unrelated source obligations. An SRS rewrite remains separately requested work.\n\nWithin the identified version, revise or add only the affected slices. Trace the change to requirements and reciprocal task/check links; update scope, inputs/outputs, success criteria, dependencies and gate entry/release conditions where affected. Retain unrelated planned scope and completed-work history. Reopen affected tasks/checks and dependent gates for fresh verification, assess every preceding phase for regression relevance (including earlier versions), and preserve dependency order: a reopened prior gate pauses dependent progression. Changes to completed behavior need explicit changed acceptance and regression coverage, not duplicate tasks falsely claiming the old behavior is unimplemented.\n\nThe v1 digest is global, not per-task. A new source binding or substantive plan edit therefore invalidates **all active certifications**, even for otherwise unchanged completed work. Preserve original evidence, failed attempts and prior completion state in the immutable history; never relabel old evidence with the new digest or revision. In the current tracked plan retain evidence and attempts with their original bindings. Checks with historical attempts must become `blocked` with a recertification reason, not `planned` (which forbids attempts); stale completed task/phase/version claims and passed/failed gates must likewise be rolled back consistently. Use blockers to distinguish unchanged work awaiting certification from affected work requiring a fix; this does not erase historical delivery completion or authorize rerunning/rebuilding it. An earlier completed version may need its **current certification status** blocked because of this conservative schema; keep its identity, scope and historical completion intact and disclose this limitation. Pause later in-progress work when prerequisite certifications no longer hold. Preserve an observed `execution_revision` rather than inventing a new one for a planning-only edit. New scope stays planned/blocked and gains no evidence.\n\nDo not force a tracked plan into empty-history planning mode. Validate the reconciled current plan without `--planning`, against the exact combined baseline, and inspect its changed input digest and semantic dependencies. Unexecuted plans still use `--planning`. Fresh verification/re-attestation requires separately authorized, actual observations of current inputs; merely computing a digest is not evidence. Report the target version, bounded change, source/plan revision distinction, historical work preserved, certifications reopened and exact blockers. Structural validation is necessary before implementation, but does not resolve blocked gates or supply the currently missing development skill.\n\n## Validation limits and source rationale"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "koevine",
+  "version": "0.11.0-draft",
+  "description": "Koevine workflow router with product discovery, presentation, technical document, planning, development and software engineering; installs Anthropic frontend-design, the backend-development architecture skills and ponytail.",
+  "author": {
+    "name": "Koevine"
+  },
+  "repository": "https://github.com/Koevine/skills",
+  "dependencies": [
+    {
+      "name": "frontend-design",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "backend-development",
+      "marketplace": "claude-code-workflows"
+    },
+    {
+      "name": "ponytail",
+      "marketplace": "ponytail"
+    }
+  ]
+}

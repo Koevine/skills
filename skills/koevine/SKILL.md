@@ -1,0 +1,72 @@
+---
+name: koevine
+description: Route software idea research, requirements, SRS, development planning, development, presentation and physical-device simulation requests to the relevant available skills using the user's intent and supplied artifacts. Use Koevine as one entry point for a single deliverable or a combined request; it implements applications only through the `development` skill after a validated plan and explicit authorization.
+---
+
+# Koevine
+
+Select the smallest sufficient workflow from the requested outcomes and usable inputs. Koevine is an intent/input router, not a fixed pipeline or a bank of fixed prompts. Users need only name Koevine; they need not choose or remember the underlying skills. The content skills remain independently usable.
+
+## Artifact location
+
+Persist all outputs from this workflow under the project’s shared documentation root, default `docs/koevine/`. Honor explicit user-selected roots, exact file destinations and edit-in-place constraints; do not move or duplicate an existing artifact just to fit the default. Use one coherent root for other outputs, and treat the subpaths below as defaults rather than overrides. Use `research/`, `technical/`, `planning/`, `presentations/` and `validation/` only for stages actually used. Create only used directories and requested or contract-required artifacts; keep application source, runtime assets and build output in the normal code tree, separate from documentation. Preserve source revisions and use portable relative artifact/source references where possible; include only necessary authorized material, never secrets. If writing files is unavailable, report the persistence blocker rather than claiming artifacts were saved.
+
+## Choose the route
+
+Read [the local skill registry](references/skill-registry.yaml) for compact capability, input, output and dependency contracts. Resolve only the needed skills using the discovery rules below; then read each selected skill's actual `SKILL.md` before performing its work. Its instructions and relevant references govern that deliverable. The registry is a routing index, not a substitute for those instructions.
+
+Identify requested deliverables, create/revise/review scope, explicit exclusions, constraints, supplied artifacts and their versions/status. Inspect relevant supplied content rather than trusting a filename or claiming to have read an unavailable attachment. Reuse an input when its relevant content is readable, coherent and adequate for the consumer's contract. Approved, draft, conditional and no-go are different statuses; none becomes another just by being reused.
+
+Use these examples as intent patterns, not keyword rules:
+
+- Research a software idea or discover software opportunities → `product-discovery` only.
+- Specify an idea or turn existing requirements into an SRS → `technical-document`. Existing requirements can enter here directly; discovery is not a prerequisite.
+- Plan development from a usable SRS, clear project brief/requirements or adequate rough plan → `plan` only. Preserve the exact authoritative input baseline and source-bind the plan to its revision. A formal SRS is optional.
+- Create a project from clear existing details or a rough plan → `plan` directly when the user wants to plan first; skip discovery and do not add a formal SRS. If the user explicitly requests specification and planning, use `technical-document` then `plan`. Say which planning/specification artifacts this route prepares. If the user requests development, apply the planning-first rule below, then `development`; never equate a plan with a built app.
+- Build or change software → `plan` to create, verify or reconcile the authoritative plan, then `development` once the user authorizes building a named version.
+- Simulate, design or size a physical or fluid device; build a 3D CAD model of a product from real parts; run or visualise CFD; work in FreeCAD, ParaView or OpenFOAM; or test "what if" operating variables → `device-simulation`. It is not a software build, so it needs no `plan` or `development`.
+- Create or edit a presentation → `presentation` using the supplied relevant material. A presentation needs neither discovery nor an SRS; create either only when the user requests that additional deliverable.
+- Research a software idea and present → discovery, then a presentation of its actual findings, including no-go or conditional findings.
+- Specify, plan and present → reuse a valid supplied SRS, or create/revise it to satisfy the explicit specification request; route planning and presentation according to the versions each must consume. A request for a package alone does not add a builder prompt, implementation, or any other unrequested artifact.
+
+For other combinations, work backwards from requested outputs: add an upstream stage only when necessary to supply a missing input, within the user's requested scope. Do not rerun a valid upstream stage merely to fill a sequence. For planning, assess whether the supplied brief, requirements or rough plan establishes an adequate source baseline; do not reject it solely because it lacks SRS formatting. Preserve its original wording and exact bytes where available, and label proposed/inferred details instead of upgrading them into user requirements. Ask the smallest question for a material gap; leave unresolved dependent work blocked or provisional under the planning contract. Use `technical-document` only when the user requests an SRS/specification deliverable. Planning handles its own input gaps or asks narrowly; do not insert SRS authoring as an automatic prerequisite. Respect “do not rewrite,” review-only and other restrictions. Missing commercial evidence does not automatically require discovery.
+
+Non-software market/business discovery is outside `product-discovery`; a later website request does not make the preceding commercial research a software-product study. Disclose the missing research capability rather than relabeling the request or inventing a completed discovery report. A separable website brief may still enter planning with commercial hypotheses explicitly unresolved; block any work that depends on their validation. Ask narrowly if this changes the requested outcome or requires another capability.
+
+## Planning before development
+
+For any requested development, invoke `plan` first, including a single page, small feature or prototype. Scope changes plan size, never whether planning runs. It may inspect, validate and reuse a suitable existing plan rather than regenerate it; bind the plan to the actual current source and assess unresolved scope and gates. Before implementation, inspect the actual persisted `plan.json`, verify its current source binding, run its required validator and semantic review, and resolve blockers for the work about to start. A routing outline, chat checklist, or promised future plan is not this artifact. Validation that is unavailable or failed blocks implementation. Then use a real available development skill only when its instructions have been resolved and read and execution is authorized. An existing plan's checkboxes are not implementation evidence. If the user explicitly forbids necessary planning work, explain the conflict and ask narrowly rather than bypassing it.
+
+A change request on an existing project must also invoke `plan` before development. Have it reconcile the bounded change into the current under-development version of the authoritative plan, preserving plan identity, stable IDs and history; do not default to a duplicate plan or a new delivery version. The planning contract governs source reconciliation, active-version ambiguity and revision-bound evidence. A source/plan revision is not a new delivery version.
+
+`development` executes one authorized version of the validated plan: a Director dispatches one builder sub-agent per task in isolated checkouts, integrates each task as its own commit, and closes every phase through an independent investigator gate before human sign-off. Read its full instructions before any implementation. Do not invent an implemented result. A development request with clear project details can yield its required development plan even without an SRS. A combined in-scope software “research and develop” request routes to `product-discovery`, then `plan` from a usable research output, then `development` once building is authorized. Preserve any no-go/conditional findings and stop dependent work when they prevent a legitimate planning baseline. Research alone does not request planning; presentation alone does not request research, specification or planning.
+
+Generic coding tools and the model’s ability to write code are not a substitute for `development`. If it is unavailable, unread or not authorized, stop at the saved, validated plan and explain why; do not write application code. Tools remain valid ways to execute a resolved skill’s actual instructions.
+
+## Execute the selected work
+
+Briefly state the chosen deliverables and any material gap; do not make the user approve routine routing. Pass each stage the original objective and constraints, relevant source artifacts with explicit revisions, requested output, exclusions, and unresolved decisions. Preserve IDs, source links, assumptions, contrary evidence and status through the handoff. Read selected references as their skill directs; do not preload all sibling instruction bodies.
+
+Use an available skill invocation/delegation mechanism if provided, or execute the resolved instructions directly with available tools. Never invent an invocation API, worker, tool, completed run or validation result. A routing plan is not an executed deliverable. If delegating, pass the same scoped task and source versions, and inspect the returned artifacts before reporting completion.
+
+Before each dependent stage, check observable completion of its producer: for work executed in this run, required references were actually read; required artifacts exist and have been inspected, mandatory checks have actual results, and source revision/status and blockers are carried forward. Reading only `SKILL.md` or announcing a stage is not completion. For discovery, this means the method/evidence/concept/handoff references and the actual source-linked report, not a generic research summary. For an existing artifact, inspect its content, source binding, status and current checks against the consumer’s contract; do not demand inaccessible evidence of its prior author’s reference reads or rerun valid work solely for that reason. If required completion evidence is missing, complete the missing producer work or report the blocker; do not advance on an assertion that it ran. Put concise completion/check evidence with the saved artifact or in `validation/` when needed for the handoff; no redundant orchestration report is required.
+
+Sequence dependent work. Parallelize only independent tasks with explicit, stable input versions and separate output ownership; for example, a plan and an SRS-review presentation can independently consume the same frozen SRS. A presentation that must explain the final plan waits for that plan. Never have a consumer read an upstream artifact while it is being rewritten. If an input changes, identify affected outputs and update only the impacted requested work; do not mix revisions.
+
+Carry no-go/defer/conditional outcomes forward. Do not turn rejected or unapproved concepts into an approved build commitment. A requested report or presentation may explain the finding; a hypothetical specification or plan may proceed only within explicit user scope and must keep its blocked/conditional status. When feasibility or approval is unresolved, follow the selected skill's contract for provisional work and blockers. Continue independent requested outputs when useful.
+
+Stop when requested outputs are delivered, a required input/capability/permission is unavailable, or a consequential decision needs the user. Do not cycle through research, specification and presentation to manufacture approval. Do not repeat an unchanged failing stage; retry only for a concrete corrected input or recoverable failure within the existing scope. Report partial completion, remaining work and the precise blocker without pretending the rest ran.
+
+## Resolve and extend capabilities
+
+Prefer installed skill metadata with an exact registry `skill_name` match and a readable source locator. If multiple incompatible matches exist, resolve their identity before executing. Otherwise, in an intact bundle resolve `bundle_relative_skill` from this Koevine directory, verify the sibling exists and its frontmatter matches. These relative paths are local bundle lookups, not web links or creator-machine paths. If no supported read/invocation mechanism or matching source exists, report the missing capability; do not search arbitrary private paths or assume a plugin is installed.
+
+The registry describes the eight current capabilities; their absence is not repaired by guessing their behavior. Use raw equivalent inputs where their real contracts allow it. Explain unavailable tools or validation dependencies and continue only the portions that can actually be performed. Do not silently install, publish or substitute another skill.
+
+To add a future capability, add a registry entry with the same fields after inspecting that skill's real metadata and contract; no fixed stage numbering or full-router rewrite is needed. Do not self-edit the registry during an ordinary user request. If the user explicitly selects another available skill, inspect it and its compatibility before routing the requested work to it. Otherwise, surface an unregistered capability gap or a verified available option; do not fabricate future capabilities or silently expand the workflow.
+
+## Deliver
+
+These are instruction-level workflow gates, not runtime interception or a guarantee that every host model obeys them. Report only observed execution and checks.
+
+Return the requested artifacts and a short account of what was produced or reused, source versions, checks actually run, and material blockers. Distinguish planned, drafted, verified and implemented work. Do not create an extra orchestration report or manifest unless requested or needed to make a multi-artifact handoff usable. Content generation does not confer authorization to implement, deploy, publish, install, upload, contact others or make purchases.

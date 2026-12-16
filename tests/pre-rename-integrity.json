@@ -1,0 +1,150 @@
+{
+  "commit": "4895c3c08c8c782d56be13778990c662ef9b9c7b",
+  "tree": "d3d9cd6d7f7db58edda8e2b5dfa270e3b82a4e05",
+  "path_mapping": {
+    "technical-srs": "technical-document",
+    "development-planning": "plan",
+    "idea-presentation": "presentation",
+    "product-discovery": "product-discovery",
+    "koevine": "koevine"
+  },
+  "sha256": {
+    "development-planning/SKILL.md": "e58e973c0d90acda78355a4ba52a6e9fe92ea7f8342a96f6a82aa55dd8041ad6",
+    "development-planning/assets/example.plan.json": "033e84145d5f09b37f5bd0306149da0eb628d46b71d1b7c52fa2d791d26cf599",
+    "development-planning/assets/example.srs.md": "283d5b5a0a2b2899dff58ab8110dc96b7acdec4f8c13a8a2edbb780db9640cf1",
+    "development-planning/references/plan-contract.md": "479d1b6e18a45129cefbf7b199efb18b687ec87a821a32dd9b6e5b96ea72fde2",
+    "development-planning/references/plan.schema.v1.json": "d25fb77bdea2b0b1766a0a99390978ec6bccec79922f9f81d4ad03347026b9ca",
+    "development-planning/scripts/requirements.txt": "2d5bc7ba1e384fbb8457830989466d478f8ce0fa6157437ef2f60703e91a4d5b",
+    "development-planning/scripts/validate_plan.py": "afb0d7d027f0aef36da00cec08785c6ef13f5144933b88e6ce1f86040bc58df8",
+    "idea-presentation/SKILL.md": "e591f2bdd478570049c22f056308312c2b4b4c7ebd50a42de833f975098f8b76",
+    "idea-presentation/assets/Play-OFL.txt": "6d216cec166b6e139adaa599053dd49720c053e1f2adb4845de3cc9c3704344d",
+    "idea-presentation/assets/koevine-deck-template.html": "1da6c478b0b00b4af18fba5382b34b2b94c10a9c273dca58158be1a481a93500",
+    "idea-presentation/references/content.md": "a98e7ca2919de0e90f29f5be1bbf41d4c637ce3c951ac4e027f08ac8bda33659",
+    "idea-presentation/references/quality.md": "f2d6cc9657211f79e696590d5ed69d51c2db0e0843aef94760dc8e5042597b7a",
+    "idea-presentation/references/specification.md": "dafd132ac2106fb9eb83c5f21084c179a75f57cc994ac0444ba9c31199a2f5ac",
+    "idea-presentation/references/style.md": "5db6266eefa779bfac2e734dd594ec09f3a92d488bfeebe1c1e3886a0394be2f",
+    "idea-presentation/references/template.md": "a752c1acd03c4b7ce143bbb1b7cb413ec50e01b56f2f9c19ba90ffabef51d744",
+    "product-discovery/SKILL.md": "28c1126d9ea50d1c2a7f6bf90e83c99c568a984a273ecbcc4c9df6d43c11c256",
+    "product-discovery/references/concept.md": "dc0026823ddf74ebfd6f8d72e6d0e1f01cdd3c42baf57b5076c519bc460951fd",
+    "product-discovery/references/evidence.md": "f1c6a7288e35a475c6121e46105d0b51df9d8e91a2b466ed6ecd46d906bb9c39",
+    "product-discovery/references/handoff.md": "07b575b6ca2efd9eaf8a91bcd8458ed99390fa85f016b06f858ced9dd816c481",
+    "product-discovery/references/method.md": "e89fc0626df871a017d2f3fb2e6b2dc56cae58a30019112c334414be5a653d01",
+    "koevine/SKILL.md": "31e56084f2453e35a74dabd5cf7a5a0ad4da62fe62d2439c0d597681e06e6b67",
+    "koevine/agents/openai.yaml": "d88c580a07618ed134cd0cb0b3205b80e8f61bbd34d72b9396cad6fae8654ce2",
+    "koevine/references/skill-registry.yaml": "095c3b4d2bdc1f9d8c255deacf50b4f17c6258f05d9265c2d96a74d20a4e017d",
+    "technical-srs/SKILL.md": "3aa973db5db5bb8df91c8400d9dd84f73d949dfd3419da3c269a38a7df1c4a23",
+    "technical-srs/agents/openai.yaml": "fa2505a3d3edcf7b5cbe23ff91e580315ef5bd71d2e4f4d02882818e86f5e2b6",
+    "technical-srs/references/development-handoff.md": "bcf01b7c84a7150b3b689ebbdb5d53c79e64655de1d0da392d15beceba60cb98",
+    "technical-srs/references/srs-contract.md": "3e30852b68a024a79023d48c37d86b0e8f1cbd6567e0e832c2bdda19676cfefc",
+    "technical-srs/references/structured-srs-template.md": "bd319f5f27f80ac74e37798ad4d8797db9ccc8f4db07f556c0eae898bdd5e604",
+    "technical-srs/references/technical-research.md": "4c02357b403f5c576bd7e133e9540fd410b11976392b38aa0ff2d96bf85ccb4b"
+  },
+  "replacements": {
+    "plan/SKILL.md": [
+      {
+        "old": "name: development-planning\n",
+        "new": "name: plan\n",
+        "count": 1
+      }
+    ],
+    "presentation/SKILL.md": [
+      {
+        "old": "name: idea-presentation\n",
+        "new": "name: presentation\n",
+        "count": 1
+      },
+      {
+        "old": "The historical skill name is retained for compatibility; a discovery report or product pitch is not a prerequisite.",
+        "new": "A discovery report or product pitch is not a prerequisite.",
+        "count": 1
+      }
+    ],
+    "presentation/references/specification.md": [
+      {
+        "old": "technical-srs",
+        "new": "technical-document",
+        "count": 2
+      }
+    ],
+    "technical-document/SKILL.md": [
+      {
+        "old": "name: technical-srs\n",
+        "new": "name: technical-document\n",
+        "count": 1
+      },
+      {
+        "old": "# Technical SRS\n",
+        "new": "# Technical Document\n",
+        "count": 1
+      },
+      {
+        "old": "nor idea-presentation is",
+        "new": "nor presentation is",
+        "count": 1
+      }
+    ],
+    "technical-document/references/development-handoff.md": [
+      {
+        "old": "and idea-presentation can",
+        "new": "and presentation can",
+        "count": 1
+      }
+    ],
+    "technical-document/agents/openai.yaml": [
+      {
+        "old": "interface:\n  display_name: \"Technical SRS\"\n  short_description: \"Research architecture and specify buildable systems\"\n  default_prompt: \"Use $technical-srs to research technical options and create a structured, evidence-linked SRS for this product.\"\n",
+        "new": "interface:\n  display_name: \"Technical Document\"\n  short_description: \"Research architecture and specify buildable systems\"\n",
+        "count": 1
+      }
+    ],
+    "koevine/SKILL.md": [
+      {
+        "old": "`technical-srs`",
+        "new": "`technical-document`",
+        "count": 3
+      },
+      {
+        "old": "`development-planning`",
+        "new": "`plan`",
+        "count": 5
+      },
+      {
+        "old": "`idea-presentation`",
+        "new": "`presentation`",
+        "count": 1
+      }
+    ],
+    "koevine/references/skill-registry.yaml": [
+      {
+        "old": "skill_name: technical-srs\n",
+        "new": "skill_name: technical-document\n",
+        "count": 1
+      },
+      {
+        "old": "skill_name: development-planning\n",
+        "new": "skill_name: plan\n",
+        "count": 1
+      },
+      {
+        "old": "skill_name: idea-presentation\n",
+        "new": "skill_name: presentation\n",
+        "count": 1
+      },
+      {
+        "old": "../technical-srs/SKILL.md",
+        "new": "../technical-document/SKILL.md",
+        "count": 1
+      },
+      {
+        "old": "../development-planning/SKILL.md",
+        "new": "../plan/SKILL.md",
+        "count": 1
+      },
+      {
+        "old": "../idea-presentation/SKILL.md",
+        "new": "../presentation/SKILL.md",
+        "count": 1
+      }
+    ]
+  }
+}

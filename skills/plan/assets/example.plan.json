@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "PLAN-READING",
+  "title": "Local reading-list delivery plan",
+  "source": {
+    "srs": "example.srs.md",
+    "document_id": "SRS-READING",
+    "version": "1.0",
+    "status": "approved",
+    "sha256": "283d5b5a0a2b2899dff58ab8110dc96b7acdec4f8c13a8a2edbb780db9640cf1",
+    "scope_summary": "Local add/display and remove only; no selected sync or accounts."
+  },
+  "mode": "planning",
+  "execution_revision": null,
+  "requirements": [
+    {
+      "id": "R-ADD",
+      "source_locator": "example.srs.md#r-add",
+      "statement": "Enter and see nonblank titles; reject blanks.",
+      "disposition": "in_scope",
+      "condition": null,
+      "decision": "not_applicable",
+      "decision_basis": null,
+      "task_ids": [
+        "T-ADD"
+      ],
+      "rationale": "Preserves the source scope."
+    },
+    {
+      "id": "R-REMOVE",
+      "source_locator": "example.srs.md#r-remove",
+      "statement": "Remove one selected title without changing others.",
+      "disposition": "in_scope",
+      "condition": null,
+      "decision": "not_applicable",
+      "decision_basis": null,
+      "task_ids": [
+        "T-REMOVE"
+      ],
+      "rationale": "Preserves the source scope."
+    },
+    {
+      "id": "R-SYNC",
+      "source_locator": "example.srs.md#r-sync",
+      "statement": "Sync is conditional and not selected.",
+      "disposition": "conditional",
+      "condition": "Later explicit product decision selects sync.",
+      "decision": "not_selected",
+      "decision_basis": "SRS 1.0 R-SYNC explicitly says not selected.",
+      "task_ids": [],
+      "rationale": "Preserves the source scope."
+    },
+    {
+      "id": "NG-ACCOUNT",
+      "source_locator": "example.srs.md#ng-account",
+      "statement": "User accounts and sign-in are non-goals.",
+      "disposition": "excluded",
+      "condition": null,
+      "decision": "not_applicable",
+      "decision_basis": null,
+      "task_ids": [],
+      "rationale": "Preserves the source scope."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-PLATFORM",
+      "source_locator": "example.srs.md#c-local",
+      "question": "Which runtime and test environment will be used?",
+      "status": "open",
+      "resolution": null,
+      "impact": "Commands and execution checks remain blocked until supplied."
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C-LOCAL",
+      "source_locator": "example.srs.md#c-local",
+      "statement": "Data stays local; no external transmission.",
+      "kind": "constraint",
+      "enforcement": "Implementation and investigation must inspect for external data transmission."
+    },
+    {
+      "id": "C-NO-ACCOUNT",
+      "source_locator": "example.srs.md#ng-account",
+      "statement": "No accounts or sign-in.",
+      "kind": "non_goal",
+      "enforcement": "Do not schedule account tasks; review scope before release."
+    }
+  ],
+  "checks": [
+    {
+      "id": "AT-ADD",
+      "title": "Add a valid title; then attempt blank input.",
+      "kind": "manual",
+      "requirement_ids": [
+        "R-ADD"
+      ],
+      "procedure": "Add a valid title; then attempt blank input.",
+      "command": null,
+      "command_basis": null,
+      "environment": null,
+      "expected_result": "Valid title appears, blank is rejected and list is unchanged.",
+      "status": "blocked",
+      "blockers": [
+        "Execution environment is not supplied; no checks have run."
+      ],
+      "not_applicable_reason": null,
+      "attempts": []
+    },
+    {
+      "id": "AT-REMOVE",
+      "title": "Create two titles and remove the selected one.",
+      "kind": "manual",
+      "requirement_ids": [
+        "R-REMOVE"
+      ],
+      "procedure": "Create two titles and remove the selected one.",
+      "command": null,
+      "command_basis": null,
+      "environment": null,
+      "expected_result": "Only selected title disappears; adding/displaying still work.",
+      "status": "blocked",
+      "blockers": [
+        "Execution environment is not supplied; no checks have run."
+      ],
+      "not_applicable_reason": null,
+      "attempts": []
+    },
+    {
+      "id": "AT-LOCAL",
+      "title": "Inspect implementation and runtime observations for unexpected external transmission and account scope.",
+      "kind": "manual",
+      "requirement_ids": [
+        "R-ADD",
+        "R-REMOVE"
+      ],
+      "procedure": "Inspect implementation and runtime observations for unexpected external transmission and account scope.",
+      "command": null,
+      "command_basis": null,
+      "environment": null,
+      "expected_result": "No external transmission or account/sign-in feature is introduced.",
+      "status": "blocked",
+      "blockers": [
+        "Execution environment is not supplied; no checks have run."
+      ],
+      "not_applicable_reason": null,
+      "attempts": []
+    }
+  ],
+  "evidence": [],
+  "versions": [
+    {
+      "id": "V-LOCAL",
+      "title": "Local reading-list increment",
+      "scope": [
+        "Local reading-list increment"
+      ],
+      "success_criteria": [
+        "Add, display and remove local titles without external transmission."
+      ],
+      "check_ids": [
+        "AT-ADD",
+        "AT-REMOVE",
+        "AT-LOCAL"
+      ],
+      "status": "planned",
+      "blockers": [],
+      "depends_on": [],
+      "execution": {
+        "owner": null,
+        "inputs": [
+          "SRS-READING 1.0"
+        ],
+        "outputs": [
+          "Add, display and remove local titles without external transmission."
+        ],
+        "repository_paths": [],
+        "path_basis": null,
+        "instructions": [
+          "Implement only the linked source requirement after separate execution authorization."
+        ],
+        "unknowns": [
+          "Repository, runtime and runner are not supplied."
+        ],
+        "authorization": "not_requested",
+        "authorization_reference": null
+      },
+      "increment_outcome": "A usable local-only reading list delivered first with adding, then safe removal.",
+      "release_conditions": [
+        "Both phase gates pass; verify no account or sync scope was introduced."
+      ],
+      "phases": [
+        {
+          "id": "P-ADD",
+          "title": "First usable local title list",
+          "scope": [
+            "First usable local title list"
+          ],
+          "success_criteria": [
+            "A user can add and see a title."
+          ],
+          "check_ids": [
+            "AT-ADD",
+            "AT-LOCAL"
+          ],
+          "status": "planned",
+          "blockers": [],
+          "depends_on": [],
+          "execution": {
+            "owner": null,
+            "inputs": [
+              "SRS-READING 1.0"
+            ],
+            "outputs": [
+              "A user can add and see a title."
+            ],
+            "repository_paths": [],
+            "path_basis": null,
+            "instructions": [
+              "Implement only the linked source requirement after separate execution authorization."
+            ],
+            "unknowns": [
+              "Repository, runtime and runner are not supplied."
+            ],
+            "authorization": "not_requested",
+            "authorization_reference": null
+          },
+          "tasks": [
+            {
+              "id": "T-ADD",
+              "title": "Add and display a local title",
+              "scope": [
+                "Add and display a local title"
+              ],
+              "success_criteria": [
+                "Nonblank titles appear; blanks leave the list unchanged."
+              ],
+              "check_ids": [
+                "AT-ADD"
+              ],
+              "status": "planned",
+              "blockers": [],
+              "depends_on": [],
+              "execution": {
+                "owner": null,
+                "inputs": [
+                  "SRS-READING 1.0"
+                ],
+                "outputs": [
+                  "Nonblank titles appear; blanks leave the list unchanged."
+                ],
+                "repository_paths": [],
+                "path_basis": null,
+                "instructions": [
+                  "Implement only the linked source requirement after separate execution authorization."
+                ],
+                "unknowns": [
+                  "Repository, runtime and runner are not supplied."
+                ],
+                "authorization": "not_requested",
+                "authorization_reference": null
+              },
+              "requirement_ids": [
+                "R-ADD"
+              ],
+              "completion_evidence_ids": []
+            }
+          ],
+          "investigation_gate": {
+            "id": "G-ADD",
+            "status": "blocked",
+            "phase_reviews": [
+              {
+                "phase_id": "P-ADD",
+                "applicability": "applicable",
+                "rationale": "Current phase acceptance.",
+                "check_ids": [
+                  "AT-ADD",
+                  "AT-LOCAL"
+                ]
+              }
+            ],
+            "entry_criteria": [
+              "Current tasks have completion evidence; required environment is available."
+            ],
+            "exit_criteria": [
+              "Current and relevant prior phase investigation checks pass at the observed revision."
+            ],
+            "failure_action": "Investigate failures, fix within approved scope, and re-run affected current and prior checks before progressing.",
+            "blockers": [
+              "Execution and its environment are not supplied."
+            ]
+          }
+        },
+        {
+          "id": "P-REMOVE",
+          "title": "Maintain the local list",
+          "scope": [
+            "Maintain the local list"
+          ],
+          "success_criteria": [
+            "A user can remove one title safely."
+          ],
+          "check_ids": [
+            "AT-REMOVE",
+            "AT-LOCAL"
+          ],
+          "status": "planned",
+          "blockers": [],
+          "depends_on": [
+            "P-ADD"
+          ],
+          "execution": {
+            "owner": null,
+            "inputs": [
+              "SRS-READING 1.0"
+            ],
+            "outputs": [
+              "A user can remove one title safely."
+            ],
+            "repository_paths": [],
+            "path_basis": null,
+            "instructions": [
+              "Implement only the linked source requirement after separate execution authorization."
+            ],
+            "unknowns": [
+              "Repository, runtime and runner are not supplied."
+            ],
+            "authorization": "not_requested",
+            "authorization_reference": null
+          },
+          "tasks": [
+            {
+              "id": "T-REMOVE",
+              "title": "Remove a selected local title",
+              "scope": [
+                "Remove a selected local title"
+              ],
+              "success_criteria": [
+                "Selected title is removed; other titles remain."
+              ],
+              "check_ids": [
+                "AT-REMOVE"
+              ],
+              "status": "planned",
+              "blockers": [],
+              "depends_on": [
+                "T-ADD"
+              ],
+              "execution": {
+                "owner": null,
+                "inputs": [
+                  "SRS-READING 1.0"
+                ],
+                "outputs": [
+                  "Selected title is removed; other titles remain."
+                ],
+                "repository_paths": [],
+                "path_basis": null,
+                "instructions": [
+                  "Implement only the linked source requirement after separate execution authorization."
+                ],
+                "unknowns": [
+                  "Repository, runtime and runner are not supplied."
+                ],
+                "authorization": "not_requested",
+                "authorization_reference": null
+              },
+              "requirement_ids": [
+                "R-REMOVE"
+              ],
+              "completion_evidence_ids": []
+            }
+          ],
+          "investigation_gate": {
+            "id": "G-REMOVE",
+            "status": "blocked",
+            "phase_reviews": [
+              {
+                "phase_id": "P-ADD",
+                "applicability": "applicable",
+                "rationale": "Removal touches list state; adding/displaying must still work.",
+                "check_ids": [
+                  "AT-ADD"
+                ]
+              },
+              {
+                "phase_id": "P-REMOVE",
+                "applicability": "applicable",
+                "rationale": "Current removal acceptance.",
+                "check_ids": [
+                  "AT-REMOVE",
+                  "AT-LOCAL"
+                ]
+              }
+            ],
+            "entry_criteria": [
+              "Current tasks have completion evidence; required environment is available."
+            ],
+            "exit_criteria": [
+              "Current and relevant prior phase investigation checks pass at the observed revision."
+            ],
+            "failure_action": "Investigate failures, fix within approved scope, and re-run affected current and prior checks before progressing.",
+            "blockers": [
+              "Execution and its environment are not supplied."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

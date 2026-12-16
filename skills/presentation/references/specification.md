@@ -1,0 +1,7 @@
+# Separate technical specification workflow
+
+This skill owns presentation authoring and a requirements overview, not engineering research, architecture selection or a full SRS. When the user explicitly requests those technical deliverables, use the independently installed technical-document skill if available. Pass relevant approved input revisions, stable IDs, approved choices, uncertainties, release scope and any existing SRS. Keep the SRS and copyable development handoff separate from the presentation.
+
+If technical-document is unavailable, continue the requested presentation independently. Explain that the technical work is a separate requested task; use available general technical/document capabilities for that task without claiming this presentation skill supplies the SRS workflow. Do not require another skill to create or update a presentation, auto-install anything, or silently replace requested technical deliverables with a feature overview.
+
+An SRS-review presentation may summarize, visualize and link a supplied SRS without rerunning engineering decisions. A development handoff is optional and only produced when requested. Preserve approved choices, conditional/no-go status, assumptions, blockers and non-goals. Check cross-artifact consistency in buyer/users, outcome, release, stable IDs and economic assumptions; report conflicts for resolution instead of silently changing the technical specification. No specification, prompt or presentation authorizes implementation or deployment.

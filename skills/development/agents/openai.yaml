@@ -1,0 +1,3 @@
+interface:
+  display_name: "Development"
+  short_description: "Build, gate and release a planned product with sub-agents"

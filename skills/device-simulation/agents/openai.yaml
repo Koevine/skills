@@ -1,0 +1,3 @@
+interface:
+  display_name: "Device Simulation"
+  short_description: "Simulate real devices with FreeCAD, ParaView and OpenFOAM"
